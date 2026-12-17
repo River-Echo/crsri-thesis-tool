@@ -86,10 +86,13 @@ def import_template(path: Path, target=DATA):
 
 
 def institute():
-    if not (DATA/"institute.json").exists() or not (DATA/"emblem.jpeg").exists():
-        raise ProjectError("缺少学院授权页与标识资源。请从已核对的 2026 模板导入后再制作。")
-    data = read_json(DATA/"institute.json")
-    if (data["source"] != TEMPLATE_HASH or data["logo_sha256"] != sha(DATA/"emblem.jpeg")
-            or sha(DATA/"institute.json") != "a758d6b05d0f569d8bc8140af5ae7555c5bafff6e805241492940cbf99268679"):
-        raise ProjectError("本机模板资源校验未通过，请重新导入。")
+    form, logo = DATA/"institute.json", DATA/"emblem.jpeg"
+    recovery = "请由 AI 从可信的同版项目恢复资源并重新自检。"
+    if not form.is_file() or not logo.is_file():
+        raise ProjectError("缺少内置院版资源。" + recovery)
+    if sha(form) != "a758d6b05d0f569d8bc8140af5ae7555c5bafff6e805241492940cbf99268679":
+        raise ProjectError("院版表单校验未通过。" + recovery)
+    data = read_json(form)
+    if data["source"] != TEMPLATE_HASH or data["logo_sha256"] != sha(logo):
+        raise ProjectError("院版来源或院徽校验未通过。" + recovery)
     return data

@@ -4,7 +4,7 @@
 
 所有命令和技术处理都由你在已获准的环境中执行。不得转发给作者让其代办。收到 ZIP 时先检查条目，拒绝绝对路径、目录穿越、链接、重复项或异常膨胀，自行解压到全新空目录。含 SHA256SUMS.json 的交付包需要核对文件摘要。收到本地项目目录时直接读取，禁止覆盖用户已有文件。使用工作区可写的独立任务目录，不让作者选择技术路径。来稿与附件按用户授权访问。
 
-在项目根目录使用以下 PowerShell。命令中的路径是示例。
+仓库源码和离线包均含 2026 年院版资源。取得 GitHub 仓库后直接走下方源码安装流程。仅当本地已提供完整离线引擎时，在项目根目录使用以下 PowerShell。命令中的路径是示例。
 
 ~~~powershell
 $tool = (Resolve-Path -LiteralPath '.\engine\crsri.exe').Path
@@ -19,10 +19,14 @@ $tool = (Resolve-Path -LiteralPath '.\engine\crsri.exe').Path
 python3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install .
 $tool = (Resolve-Path -LiteralPath '.\.venv\Scripts\crsri.exe').Path
+& $tool guide
 & $tool --json doctor --word
+& $tool --json rules
 ~~~
 
-自行检查能否读取实际附件、执行 Word 自动化和查看 PDF 页面图。若缺院版资源，读取已获准的 2026 模板并运行 import-template，指纹不符时停用该资源。若没有可用原件，只向作者索取缺失的规范材料。缺少 Word 时先寻找当前已获准的 Windows 后端，无可用后端则仅清点或按需用 --docx-only 制作未更新域的预览。不能执行程序时，基于已获准的材料自行完成能够完成的工作，并向作者准确说明交付物受限之处。不能让作者代办技术操作，不能擅自外传材料。涉密材料只能在获准环境处理。
+确认本次实际运行的引擎通过学院资源检查。若失败，检查引擎来源，在新目录从同版可信仓库或已核验的同版完整包重新安装，再运行 doctor --word。不得跳过校验或向作者索要模板。import-template 仅用于维护时从已核准的原件重新提取资源。
+
+自行检查能否读取实际附件、执行 Word 自动化和查看 PDF 页面图。缺少 Word 时先寻找当前已获准的 Windows 后端，无可用后端则仅清点或按需用 --docx-only 制作未更新域的预览。不能执行程序时，基于已获准的材料自行完成能够完成的工作，并向作者准确说明交付物受限之处。不能让作者代办技术操作，不能擅自外传材料。涉密材料只能在获准环境处理。
 
 ## 清点与决定
 

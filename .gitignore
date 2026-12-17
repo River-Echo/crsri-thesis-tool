@@ -16,8 +16,6 @@ acceptance/
 *.log
 *.whl
 *.pyc
-crsri/resources/institute.json
-crsri/resources/emblem.jpeg
 wheelhouse/
 runtime/
 *.local.*

@@ -5,6 +5,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -14,6 +15,7 @@ from lxml import etree as ET
 from crsri.assist import adjust,apply_review_status,brief,excerpt,register_review,review_labels
 from crsri.common import ProjectError,inside,read_json,save_json,stable
 from crsri.report import print_note
+from crsri import rules
 from crsri.project import assign_role,decide,init,load,register,set_fields,set_policy,set_structure,pair_picture
 from crsri.workflow import build,inspect,recheck,resume
 from crsri.word import guard
@@ -37,6 +39,28 @@ def find_code(plan,code):
 
 def failures(report):
     return [r for r in report["checks"] if r["status"]=="fail"]
+
+
+class BundledResourcesTest(unittest.TestCase):
+    def test_institute_ready_without_import(self):
+        forms = rules.institute()
+        self.assertEqual(forms["declaration"][0], "学位论文独创性声明")
+        self.assertEqual(forms["license"][0], "学位论文使用授权说明")
+        self.assertEqual(forms["logo_sha256"], "702a4086c7670eb7362dad3dc0e66dccf2efbcaecfc8178348c03b2958d7d18f")
+
+    def test_missing_or_damaged_resources_block_use(self):
+        original = rules.DATA
+        with tempfile.TemporaryDirectory() as temp, patch.object(rules, "DATA", Path(temp)):
+            with self.assertRaisesRegex(ProjectError, "缺少内置院版资源"):
+                rules.institute()
+            form = Path(temp)/"institute.json"
+            form.write_bytes(b"{")
+            (Path(temp)/"emblem.jpeg").write_bytes(b"invalid")
+            with self.assertRaisesRegex(ProjectError, "表单校验"):
+                rules.institute()
+            form.write_bytes((original/form.name).read_bytes())
+            with self.assertRaisesRegex(ProjectError, "院徽校验"):
+                rules.institute()
 
 
 class CaseTest(unittest.TestCase):

@@ -1,0 +1,3 @@
+# Keep the verified institute files byte-identical on Windows checkouts.
+crsri/resources/institute.json -text
+crsri/resources/emblem.jpeg binary
