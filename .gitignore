@@ -1,0 +1,24 @@
+# Local builds and private case files
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+work/
+cases/
+artifacts/
+acceptance/
+*.docx
+*.docm
+*.pdf
+*.zip
+*.log
+*.whl
+*.pyc
+crsri/resources/institute.json
+crsri/resources/emblem.jpeg
+wheelhouse/
+runtime/
+*.local.*
+~$*

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crsri-thesis"
+version = "0.10.0"
+description = "长江科学院硕博学位论文的本地 Word 制作与迁移复核"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "lxml>=5.3,<7",
+  "python-docx==1.2.0",
+  "pypdf>=6.6,<7",
+  "pypdfium2>=5,<6",
+  "Pillow>=12,<14",
+  "pywin32>=310; sys_platform == 'win32'",
+]
+
+[project.scripts]
+crsri = "crsri.cli:main"
+
+[tool.setuptools]
+packages = ["crsri"]
+
+[tool.setuptools.package-data]
+crsri = ["resources/*.json", "resources/*.jpeg", "resources/*.css"]

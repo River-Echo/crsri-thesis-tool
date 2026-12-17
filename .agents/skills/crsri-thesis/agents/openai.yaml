@@ -1,0 +1,4 @@
+interface:
+  display_name: "长江科学院学位论文制作"
+  short_description: "接收硕博原稿，追踪来源与作者决定，制作可编辑论文并逐页复核"
+  default_prompt: "请使用 $crsri-thesis 按长江科学院要求排版我的学位论文，核对原文和实际页面并交付本地成品。"
